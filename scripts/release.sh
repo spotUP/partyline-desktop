@@ -22,7 +22,9 @@ git diff --quiet "$SHA" HEAD -- . ':!scripts' ':!README.md' || {
 VERSION=$(node -p 'require("./src-tauri/tauri.conf.json").version')
 gh run download "$RUN" -R "$REPO" -n partyline-Windows -D "$STAGE/win"
 gh run download "$RUN" -R "$REPO" -n partyline-Linux -D "$STAGE/linux"
+gh run download "$RUN" -R "$REPO" -n partyline-Android -D "$STAGE/android"
 copy() { f=$(find "$1" -name "$2" | head -n1); [ -n "$f" ] || { echo "no $2 in run $RUN" >&2; exit 1; }; cp "$f" "$OUT/$3"; echo "wrote $OUT/$3"; }
 copy "$STAGE/win" '*-setup.exe' "Partyline-$VERSION-windows-x64-setup.exe"
 copy "$STAGE/linux" '*.AppImage' "Partyline-$VERSION-linux-x86_64.AppImage"
 copy "$STAGE/linux" '*.deb' "Partyline-$VERSION-linux-x86_64.deb"
+copy "$STAGE/android" '*.apk' "Partyline-$VERSION-android.apk"

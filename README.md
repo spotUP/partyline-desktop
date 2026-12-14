@@ -33,7 +33,7 @@ A release build loads `frontendDist` (`https://bbs.uprough.net`) the same way. B
 GitHub Actions builds them (`.github/workflows/build.yml`): Linux AppImage + deb on
 Ubuntu 22.04, Windows NSIS installer, macOS app. Every push to `main` starts a run;
 `gh workflow run "Desktop build" -R spotUP/partyline-desktop --ref main` starts one by hand.
-`scripts/release.sh` copies the Windows installer, AppImage and deb of the latest green
+`scripts/release.sh` copies the Windows installer, AppImage, deb and Android APK of the latest green
 run to `~/Desktop`. Actions is free only while this repo stays public.
 
 ## Source
@@ -41,7 +41,12 @@ run to `~/Desktop`. Actions is free only while this repo stays public.
 This repo mirrors `clients/tauri` of the private board repo. Make changes there,
 then copy the files here and push.
 
-## Mobile (later phase)
+## Android
 
-The crate uses the Tauri 2 mobile layout (`src/lib.rs` with `mobile_entry_point`), so
-`npx tauri ios init` / `npx tauri android init` can be added later without restructuring.
+The `android` job runs `tauri android init --ci` fresh each run (no `gen/android` in the
+repo), builds a universal release APK and signs it with the keystore in the
+`ANDROID_KEYSTORE_B64` / `ANDROID_KEYSTORE_PASSWORD` secrets. The signed APK installs by
+sideloading; `scripts/release.sh` copies it to `~/Desktop`. Keep the same keystore: a
+new one makes installed copies refuse the update.
+
+iOS is skipped for now; iPhone users open https://bbs.uprough.net/chat in Safari.

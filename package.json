@@ -1,0 +1,1 @@
+{ "name": "partyline-tauri", "private": true, "scripts": { "dev": "tauri dev", "build": "tauri build --bundles app" }, "devDependencies": { "@tauri-apps/cli": "^2" } }

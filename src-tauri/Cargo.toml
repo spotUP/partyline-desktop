@@ -1,0 +1,24 @@
+[package]
+name = "partyline"
+version = "0.1.0"
+edition = "2021"
+
+# Tauri 2 mobile layout: the app lives in lib.rs so iOS/Android can link it later.
+[lib]
+name = "partyline_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# WKWebView/WebView2 have no web Notification API; the plugin supplies one to /chat (notify.ts).
+tauri-plugin-notification = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

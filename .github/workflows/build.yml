@@ -88,16 +88,16 @@ jobs:
       - name: Install Tauri CLI
         run: npm ci
 
+      # Runner variables are not in the env context; export through GITHUB_ENV.
+      - name: Point NDK_HOME at the runner NDK
+        run: echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+
       - name: Generate Android project
-        env:
-          NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
         run: |
           npx tauri android init --ci
           npx tauri icon src-tauri/icons/icon.png
 
       - name: Build APK
-        env:
-          NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
         run: npx tauri android build --apk
 
       - name: Sign APK

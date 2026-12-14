@@ -30,10 +30,14 @@ A release build loads `frontendDist` (`https://bbs.uprough.net`) the same way. B
 
 ## Windows and Linux
 
-GitHub Actions builds them (`.github/workflows/build.yml`): Linux AppImage + deb on
-Ubuntu 22.04, Windows NSIS installer, macOS app. Every push to `main` starts a run;
+GitHub Actions builds them (`.github/workflows/build.yml`): Linux deb, rpm, bare-binary
+tar.gz and AppImage on Ubuntu 22.04, Windows NSIS installer, macOS app.
+
+Linux sizes: deb, rpm and tar.gz are about 3 MB because they use the system web engine
+(the tar.gz needs `webkit2gtk-4.1` installed). The AppImage is about 80 MB because it
+carries its own copy of WebKitGTK; it is the fallback that runs on any distro. Every push to `main` starts a run;
 `gh workflow run "Desktop build" -R spotUP/partyline-desktop --ref main` starts one by hand.
-`scripts/release.sh` copies the Windows installer, AppImage, deb and Android APK of the latest green
+`scripts/release.sh` copies the Windows installer, Linux packages and Android APK of the latest green
 run to `~/Desktop`. Actions is free only while this repo stays public.
 
 ## Source

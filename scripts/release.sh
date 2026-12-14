@@ -27,4 +27,6 @@ copy() { f=$(find "$1" -name "$2" | head -n1); [ -n "$f" ] || { echo "no $2 in r
 copy "$STAGE/win" '*-setup.exe' "Partyline-$VERSION-windows-x64-setup.exe"
 copy "$STAGE/linux" '*.AppImage' "Partyline-$VERSION-linux-x86_64.AppImage"
 copy "$STAGE/linux" '*.deb' "Partyline-$VERSION-linux-x86_64.deb"
+copy "$STAGE/linux" '*.rpm' "Partyline-$VERSION-linux-x86_64.rpm"
+copy "$STAGE/linux" '*.tar.gz' "Partyline-$VERSION-linux-x86_64.tar.gz"
 copy "$STAGE/android" '*.apk' "Partyline-$VERSION-android.apk"
